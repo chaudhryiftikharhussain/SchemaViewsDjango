@@ -1,5 +1,5 @@
 from django.contrib import admin
-from alpha.models import Doctor, Patient, Appointment
+from alpha.models import Doctor, Patient, Appointment, LabTest, Prescription
 
 # Register Doctor Model
 class DoctorAdmin(admin.ModelAdmin):
@@ -23,3 +23,19 @@ class AppointmentAdmin(admin.ModelAdmin):
 
 admin.site.register(Appointment, AppointmentAdmin)
 
+
+# Register LabTest Model
+class LabTestAdmin(admin.ModelAdmin):
+    list_display = ('name', 'price', 'description', 'created_at', 'updated_at')
+    search_fields = ('name',)
+
+admin.site.register(LabTest, LabTestAdmin)
+
+
+
+# Register Prescription Model
+class PrescriptionAdmin(admin.ModelAdmin):
+    list_display = ('id', 'appointment', 'notes', 'created_at', 'updated_at')
+    search_fields = ('notes',)
+
+admin.site.register(Prescription, PrescriptionAdmin)

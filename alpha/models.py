@@ -42,6 +42,18 @@ class Patient(models.Model):
     def __str__(self):
         return f"Patient {self.name}"
 
+class LabTest(models.Model):
+    name = models.CharField(max_length=255)
+    price = models.DecimalField(max_digits=6, decimal_places=2)
+    description = models.TextField(null=True, blank=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"LabTest: {self.name}"
+
+
 class Appointment(models.Model):
     patient = models.ForeignKey(Patient, on_delete=models.CASCADE)
     doctor = models.ForeignKey(Doctor, on_delete=models.CASCADE)
@@ -54,8 +66,20 @@ class Appointment(models.Model):
     ]
     status = models.CharField(max_length=255, choices=APPOINTMENT_STATUS_CHOICES)
 
+    lab_tests = models.ManyToManyField(LabTest)
+
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return f"Appointment {self.patient.name} with {self.doctor.name} at {self.date_time}"
+
+class Prescription(models.Model):
+    appointment = models.OneToOneField(Appointment, on_delete=models.CASCADE)
+    notes = models.TextField(null=True, blank=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"{self.id}"
