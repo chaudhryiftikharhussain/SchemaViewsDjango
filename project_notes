@@ -15,4 +15,5 @@
 # Create an app "alpha_clinic"
 # Register in Installed_App in settings.py
 # Write into models.py and admin.py
-# Repeat for all the databased
+# Repeat for all the databases
+
