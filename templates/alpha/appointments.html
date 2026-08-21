@@ -23,6 +23,7 @@
                 <th>Date Time</th>
                 <th>Remarks</th>
                 <th>Status</th>
+                <th>Lab Test</th>
             </tr>
             </thead>
 
@@ -44,6 +45,14 @@
                     <span class="status status-pending">Pending</span>
                 </td>
                 {% endif %}
+                <td>
+                    <ol>
+                        {% for lt in app.lab_tests.all %}
+                        <li>{{ lt.name }}</li>
+                        {% endfor %}
+                    </ol>
+
+                </td>
 
             </tr>
             {% endfor %}
