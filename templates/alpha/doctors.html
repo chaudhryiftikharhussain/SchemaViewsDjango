@@ -1,0 +1,52 @@
+{% extends "alpha/base.html" %}
+
+{% block content %}
+<div class="content-card">
+
+    <h1 class="page-title">List of Doctors</h1>
+
+    <p class="page-description">
+        List of doctors description
+    </p>
+
+    <div class="table-container">
+
+        <table class="data-table">
+
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Specialization</th>
+                <th>Email</th>
+                <th>Ph</th>
+                <th>Consultation Fee</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            {% for doc in doctors %}
+            <tr>
+                <td>{{ doc.id }}</td>
+                <td>{{ doc.name }}</td>
+                <td>{{ doc.specialization }}</td>
+                <td>{{ doc.email }}</td>
+                <td>{{ doc.phone }}</td>
+                <td>{{ doc.consultation_fees }}</td>
+                <td>
+                    <a href="/alpha/appointments/doctor/{{ doc.id }}">View Appointments</a>
+                </td>
+            </tr>
+            {% endfor %}
+
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+{% endblock %}

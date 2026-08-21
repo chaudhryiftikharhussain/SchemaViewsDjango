@@ -1,0 +1,59 @@
+{% extends "alpha/base.html" %}
+
+{% block extra_heading %} Appn list ha ye {% endblock %}
+
+{% block content %}
+<div class="content-card">
+
+    <h1 class="page-title">List of Appointments</h1>
+
+    <p class="page-description">
+        List of appointments description
+    </p>
+
+    <div class="table-container">
+
+        <table class="data-table">
+
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Date Time</th>
+                <th>Remarks</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            {% for app in appointments %}
+            <tr>
+                <td>{{ app.id }}</td>
+                <td> {{ app.patient.name }}</td>
+                <td>{{ app.doctor.name }}</td>
+                <td>{{ app.date_time|date:"d-m-y H:i:s" }}</td>
+                <td>{{ app.remarks }}</td>
+                {% if app.status == "Completed" %}
+                <td>
+                    <span class="status status-active">Active</span>
+                </td>
+                {% else %}
+                <td>
+                    <span class="status status-pending">Pending</span>
+                </td>
+                {% endif %}
+
+            </tr>
+            {% endfor %}
+
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+{% endblock %}
